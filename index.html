@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>데일리 뉴스모니터링 사용 가이드 | 상상인그룹</title>
+<meta name="description" content="메일로 받은 링크로 우리 회사 뉴스를 매일 간편하게. 홈 화면 추가, 알림 켜기, 화면 보는 법을 한 페이지로 안내합니다.">
+<meta name="theme-color" content="#00BBB2">
+<meta property="og:title" content="데일리 뉴스모니터링 사용 가이드">
+<meta property="og:description" content="홈 화면 추가 · 새 뉴스 알림 · 화면 보는 법을 2분 안에 확인하세요.">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --brand:#00BBB2; --brand-600:#00A39B; --brand-700:#007F79; --brand-800:#005F5A; --brand-50:#E6F8F7; --brand-100:#C7EFEC;
+  --navy:#1F2835; --navy-2:#2D3644;
+  --ink:#2D3644; --ink-2:#566074; --muted:#7E889A; --bg:#F2F6F7; --card:#FFFFFF; --card-2:#F8FAFB; --line:#E1E8EB;
+  --own:#00877F; --own-bg:#E2F6F4; --comp:#C2650A; --comp-bg:#FFF1E0; --ind:#3A6296; --ind-bg:#E8EFF7;
+  --warn-bg:#FFF6DB; --warn-ink:#7A5200; --danger:#D1434E; --gold:#E0A100;
+  --r:18px; --ease:cubic-bezier(.2,.8,.2,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --brand:#1FD3C9; --brand-700:#1FD3C9; --brand-800:#7FE9E3; --brand-50:#12302F; --brand-100:#17423F;
+    --ink:#E8EEF2; --ink-2:#B4BFCA; --muted:#8793A1; --bg:#0F171B; --card:#17222A; --card-2:#1B2831; --line:#26343E;
+    --own-bg:#12302F; --comp-bg:#3A2A14; --ind-bg:#1B2B3E; --own:#5FE0D6; --comp:#F2A85A; --ind:#8FB6E8;
+    --warn-bg:#3A3015; --warn-ink:#F3D98A; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;letter-spacing:-.01em;padding-bottom:calc(40px + var(--safe-b));word-break:keep-all}
+a{color:var(--brand-700);text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+/* 상단 목차 */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.logo{display:flex;align-items:center;gap:8px;flex:none;font-weight:800;font-size:.95rem;color:var(--ink)}
+.logo img{width:24px;height:auto}
+.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px 0}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:700;color:var(--ink-2);background:transparent;transition:background .15s,color .15s}
+.toc a.on{background:var(--brand-50);color:var(--brand-800)}
+
+/* 히어로 */
+.hero{margin:18px 0 0;border-radius:24px;padding:28px 22px 24px;color:#fff;background:linear-gradient(150deg,#1F2835 0%,#1D3A44 100%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(31,211,201,.35),rgba(31,211,201,0) 70%)}
+.kicker{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:#1FD3C9;display:flex;align-items:center;gap:7px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#1FD3C9}
+.hero h1{font-size:1.65rem;line-height:1.3;font-weight:800;margin:10px 0 10px;letter-spacing:-.02em}
+.hero p{font-size:.95rem;color:rgba(255,255,255,.82);max-width:30em;position:relative;z-index:1}
+.hero .cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:13px 20px;border-radius:999px;background:var(--brand);color:#04302D;font-weight:800;font-size:.95rem;position:relative;z-index:1}
+.hero .time{display:inline-block;margin-left:10px;font-size:.8rem;color:rgba(255,255,255,.7);position:relative;z-index:1}
+
+/* 섹션 공통 */
+section{margin-top:34px}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sec-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-700);color:#fff;font-weight:800;font-size:.85rem;display:grid;place-items:center}
+@media (prefers-color-scheme:dark){.sec-n{color:#05302D}}
+h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.lead{color:var(--ink-2);font-size:.95rem;margin:2px 0 16px}
+h3{font-size:1.02rem;font-weight:800;margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card + .card{margin-top:12px}
+
+/* 시작 3단계 */
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px;text-align:center}
+.q .ic{font-size:1.7rem;line-height:1}
+.q b{display:block;margin-top:8px;font-size:.95rem}
+.q span{display:block;margin-top:3px;font-size:.8rem;color:var(--muted);line-height:1.45}
+.q i{display:inline-block;font-style:normal;font-size:.7rem;font-weight:800;color:var(--brand-800);background:var(--brand-50);border-radius:999px;padding:2px 8px;margin-bottom:8px}
+@media (max-width:520px){.quick{grid-template-columns:1fr}.q{display:flex;align-items:center;gap:14px;text-align:left;padding:14px}.q .ic{font-size:1.6rem}.q b{margin:0}.q i{margin:0 0 3px}}
+
+/* 단계 목록 */
+.steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:st;display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+.steps li::before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand-700);color:#fff;font-weight:800;font-size:.82rem;display:grid;place-items:center;margin-top:1px}
+@media (prefers-color-scheme:dark){.steps li::before{color:#05302D}}
+.steps b{color:var(--ink)}
+.pill{display:inline-block;padding:1px 8px;border-radius:8px;background:var(--brand-50);color:var(--brand-800);font-weight:800;font-size:.86em}
+.note{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--brand-50);color:var(--brand-800);font-size:.88rem;line-height:1.55}
+.warn{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--warn-bg);color:var(--warn-ink);font-size:.88rem;line-height:1.55;font-weight:600}
+.warn b,.note b{font-weight:800}
+
+/* 기기 탭 */
+.tabs{display:inline-flex;gap:3px;padding:3px;border-radius:13px;background:var(--bg);border:1px solid var(--line);margin-bottom:14px}
+.tabs button{border:0;background:transparent;padding:8px 16px;border-radius:10px;font-weight:700;font-size:.88rem;color:var(--ink-2)}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(20,40,50,.14)}
+.panel[hidden]{display:none}
+
+/* 폰 목업 */
+.phone{width:290px;margin:0 auto;border-radius:34px;border:8px solid #1F2835;background:var(--bg);overflow:hidden;box-shadow:0 18px 40px rgba(20,40,50,.22);position:relative}
+.phone .tag{position:absolute;top:8px;right:10px;font-size:.6rem;font-weight:800;color:#fff;background:rgba(31,40,53,.8);border-radius:999px;padding:2px 8px;z-index:5}
+.ph-head{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.ph-brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.78rem;line-height:1.1}
+.ph-brand img{width:18px}.ph-brand small{display:block;font-size:.5rem;letter-spacing:.12em;color:var(--brand-700)}
+.ph-ic{display:flex;gap:2px;color:var(--ink-2)}
+.ph-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;padding:2px}
+.ph-ic .bellw{position:relative;display:inline-flex}
+.ph-ic .bellw::after{content:"";position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:#EF4444;border:1.5px solid var(--card)}
+.ph-ban{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--brand-50);border-bottom:1px solid var(--brand-100);font-size:.6rem;line-height:1.35;color:var(--ink-2)}
+.ph-ban b{display:block;font-size:.68rem;color:var(--brand-800)}.ph-ban em{font-style:normal;margin-left:4px;font-size:.52rem;background:var(--brand-100);color:var(--brand-800);border-radius:99px;padding:0 5px;font-weight:800}
+.ph-ban u{margin-left:auto;text-decoration:none;flex:none;background:var(--brand-700);color:#fff;font-weight:800;border-radius:99px;padding:4px 9px;font-size:.58rem}
+.ph-tabs{display:flex;gap:12px;padding:8px 12px;font-size:.66rem;font-weight:700;color:var(--ink-2);background:var(--card);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ph-tabs .on{color:var(--brand-800);box-shadow:inset 0 -2px 0 var(--brand)}
+.ph-body{padding:10px;display:flex;flex-direction:column;gap:8px}
+.ph-hero{border-radius:14px;background:linear-gradient(150deg,#1F2835,#1D3A44);color:#fff;padding:11px 12px}
+.ph-hero small{font-size:.5rem;letter-spacing:.12em;color:#1FD3C9;font-weight:800}
+.ph-hero h4{font-size:.92rem;margin:3px 0 7px}
+.ph-hero .go{background:var(--brand);color:#04302D;border-radius:9px;font-weight:800;font-size:.62rem;text-align:center;padding:6px}
+.ph-stat{display:flex;justify-content:space-between;margin-top:8px;font-size:.52rem;color:rgba(255,255,255,.7)}.ph-stat b{display:block;font-size:.92rem;color:#fff}.ph-stat .t b{color:#1FD3C9}
+.ph-seg{display:flex;gap:3px;background:var(--bg);border-radius:10px;padding:2px;font-size:.58rem;font-weight:700;color:var(--ink-2)}
+.ph-seg span{flex:1;text-align:center;padding:5px 0;border-radius:8px}.ph-seg .on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(20,40,50,.14)}
+.ph-hl h5,.ph-sec h5{font-size:.74rem;margin:2px 0 5px;display:flex;align-items:center;gap:5px}
+.ph-hl h5 small,.ph-sec h5 small{font-weight:500;color:var(--muted);font-size:.56rem}
+.hl{display:flex;gap:7px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:7px 8px;margin-bottom:5px;font-size:.62rem;font-weight:700;line-height:1.4}
+.hl i{flex:none;font-style:normal;width:15px;height:15px;border-radius:50%;background:var(--gold);color:#fff;font-size:.55rem;display:grid;place-items:center}
+.ph-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:6px}
+.ph-card .m{display:flex;gap:5px;align-items:center;font-size:.54rem;color:var(--muted)}
+.bd{font-weight:800;border-radius:6px;padding:1px 6px;font-size:.52rem}.bd.own{background:var(--own-bg);color:var(--own)}.bd.comp{background:var(--comp-bg);color:var(--comp)}.bd.ind{background:var(--ind-bg);color:var(--ind)}.bd.hl2{background:#FFF1C7;color:#7A5200}
+.ph-card h6{font-size:.7rem;line-height:1.4;margin:4px 0 3px;font-weight:800}
+.ph-card p{font-size:.56rem;color:var(--ink-2);line-height:1.45}
+.more{margin-top:6px;font-size:.56rem;font-weight:800;color:var(--brand-800);background:var(--brand-50);display:inline-block;border-radius:99px;padding:3px 9px}
+.ph-head,.ph-ban,.ph-tabs,.ph-hero,.ph-seg,.ph-hl h5,.ph-sec{position:relative}
+.dot{position:absolute;z-index:6;width:18px;height:18px;border-radius:50%;background:#EF4444;color:#fff;font-weight:800;font-size:.62rem;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(239,68,68,.25)}
+.dot.in{position:static;display:inline-grid;margin-left:6px;vertical-align:middle}
+.mock-wrap{position:relative;width:290px;margin:0 auto}
+.legend{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.legend div{display:flex;gap:10px;align-items:flex-start;font-size:.93rem}
+.legend b.n{flex:none;width:22px;height:22px;border-radius:50%;background:#EF4444;color:#fff;font-size:.74rem;display:grid;place-items:center;margin-top:2px}
+
+/* 알림 목업 */
+.notif{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(20,40,50,.1);max-width:340px;margin:0 auto 6px}
+.notif img{width:36px;height:36px;border-radius:9px;flex:none}
+.notif small{font-size:.72rem;color:var(--muted)}.notif b{display:block;font-size:.88rem;margin:1px 0}.notif p{font-size:.82rem;color:var(--ink-2);line-height:1.45}
+.sw-demo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.sw-demo:last-child{border:0}.sw-demo span{font-size:.78rem;color:var(--muted)}
+.swi{width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;flex:none}.swi::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.swi.on{background:var(--brand)}.swi.on::after{left:21px}
+
+/* 기능 카드 */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px}
+.f .ic{font-size:1.4rem;line-height:1}.f>b{display:block;margin:8px 0 3px;font-size:.96rem}.f p{font-size:.84rem;color:var(--ink-2);line-height:1.5}
+@media (max-width:480px){.feat{grid-template-columns:1fr}}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:15px 0;font-weight:800;font-size:.95rem;display:flex;gap:10px;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;font-size:1.3rem;font-weight:500;color:var(--brand-700);transition:transform .2s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details .a{padding:0 0 16px;font-size:.92rem;color:var(--ink-2);line-height:1.65}
+details .a ul{margin:6px 0 0 18px}details .a li{margin:3px 0}
+
+footer{margin-top:40px;padding:22px 18px;text-align:center;font-size:.82rem;color:var(--muted);line-height:1.7}
+footer b{color:var(--ink-2)}
+.totop{position:fixed;right:16px;bottom:calc(18px + var(--safe-b));z-index:40;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:1.1rem;box-shadow:0 6px 16px rgba(20,40,50,.3);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+@media (min-width:760px){h2{font-size:1.45rem}.hero h1{font-size:2rem}.hero{padding:38px 34px 32px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/symbol.png" alt="">사용 가이드</a>
+    <nav class="toc" id="toc" aria-label="목차">
+      <a href="#start">시작하기</a>
+      <a href="#a2hs">홈 화면 추가</a>
+      <a href="#push">알림 켜기</a>
+      <a href="#screen">화면 보는 법</a>
+      <a href="#tips">편의 기능</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div class="kicker">DAILY NEWS MONITORING</div>
+    <h1>우리 회사 뉴스,<br>메일 링크 하나로 매일 간편하게</h1>
+    <p>상상인그룹 데일리 뉴스모니터링 사용 가이드입니다. 계열사와 관계없이 모두 같은 방법으로 쓰실 수 있어요.</p>
+    <a class="cta" href="https://taegik.github.io/pr_daily_news_monitoring/" target="_blank" rel="noopener">뉴스모니터링 열어보기 →</a><span class="time">⏱ 읽는 데 2분</span>
+  </div>
+
+  <!-- 1. 시작하기 -->
+  <section id="start">
+    <div class="sec-head"><span class="sec-n">1</span><h2>딱 3단계로 시작해요</h2></div>
+    <p class="lead">처음 한 번만 해두면, 그다음부터는 새 뉴스가 나올 때 알림만 누르면 됩니다.</p>
+    <div class="quick">
+      <div class="q"><div class="ic">✉️</div><div><i>STEP 1</i><b>메일의 링크 열기</b><span>내 계열사 화면이 바로 열려요</span></div></div>
+      <div class="q"><div class="ic">📲</div><div><i>STEP 2</i><b>홈 화면에 추가</b><span>앱처럼 아이콘으로 열어요</span></div></div>
+      <div class="q"><div class="ic">🔔</div><div><i>STEP 3</i><b>새 뉴스 알림 켜기</b><span>발행되면 알림이 와요</span></div></div>
+    </div>
+    <div class="note">별도 앱을 설치하는 것이 아니에요. 웹페이지를 <b>홈 화면 바로가기</b>로 만들어 두는 것이라 가볍고 안전합니다. 홈 화면 추가와 알림은 <b>선택 사항</b>이며, 링크만 열어도 모든 기사를 볼 수 있어요.</div>
+  </section>
+
+  <!-- 2. 홈 화면 추가 -->
+  <section id="a2hs">
+    <div class="sec-head"><span class="sec-n">2</span><h2>홈 화면에 추가하기</h2></div>
+    <p class="lead">사용 중인 기기를 선택하면 그 기기에 맞는 방법만 보여드려요.</p>
+    <div class="tabs" role="tablist" id="devTabs">
+      <button role="tab" aria-selected="true" data-d="ios">iPhone</button>
+      <button role="tab" aria-selected="false" data-d="and">안드로이드</button>
+      <button role="tab" aria-selected="false" data-d="pc">PC</button>
+    </div>
+
+    <div class="card panel" data-p="ios">
+      <ol class="steps">
+        <li><span><b>Safari</b>로 메일의 링크를 엽니다. 화면 아래(또는 위)의 <span class="pill">공유 ⬆︎</span> 버튼을 눌러요.</span></li>
+        <li><span>메뉴를 아래로 내려 <span class="pill">홈 화면에 추가</span>를 눌러요.</span></li>
+        <li><span>오른쪽 위 <span class="pill">추가</span>를 누르면 끝! 홈 화면에 아이콘이 생겨요.</span></li>
+      </ol>
+      <div class="note">화면 상단에 <b>"홈 화면에 추가하면"</b> 안내 배너가 보이면, <b>[추가하기]</b> 버튼을 눌러도 같은 안내가 열려요.</div>
+      <div class="warn">⚠️ Safari가 아닌 다른 브라우저(Chrome 등)나 카카오톡 안에서 열면 추가할 수 없어요. 아래 <b>"카카오톡에서 열렸다면"</b>을 확인해 주세요.</div>
+    </div>
+
+    <div class="card panel" data-p="and" hidden>
+      <ol class="steps">
+        <li><span><b>Chrome</b>으로 메일의 링크를 엽니다. 오른쪽 위 <span class="pill">⋮ 메뉴</span>를 눌러요. (삼성 인터넷은 하단 <span class="pill">≡</span>)</span></li>
+        <li><span><span class="pill">홈 화면에 추가</span> 또는 <span class="pill">앱 설치</span>를 눌러요.</span></li>
+        <li><span><span class="pill">추가(설치)</span>를 누르면 끝!</span></li>
+      </ol>
+      <div class="note">상단 배너의 <b>[추가하기]</b> 버튼을 누르면 설치 창이 바로 뜨는 기기도 있어요.</div>
+    </div>
+
+    <div class="card panel" data-p="pc" hidden>
+      <p style="font-size:.95rem">PC에서는 홈 화면 추가가 필요 없어요. 브라우저에서 <span class="pill">Ctrl + D</span>(Mac은 <span class="pill">⌘ + D</span>)로 <b>즐겨찾기</b>에 등록해 두시면 편해요.</p>
+      <div class="note">PC Chrome에서도 새 뉴스 <b>알림</b>은 받을 수 있어요. 아래 <a href="#push"><b>알림 켜기</b></a>를 확인해 주세요.</div>
+    </div>
+
+    <h3>카카오톡에서 열렸다면</h3>
+    <div class="card">
+      <p style="font-size:.93rem;margin-bottom:12px">카카오톡 안에서 링크를 누르면 <b>앱 안의 브라우저</b>로 열려서 홈 화면 추가와 알림을 쓸 수 없어요. 아래처럼 기본 브라우저로 다시 열어주세요.</p>
+      <ol class="steps">
+        <li><span>화면의 <b>[기본 브라우저로 열기]</b> 버튼을 누르거나, 오른쪽 아래(또는 위) <span class="pill">⋮ / 공유</span> 메뉴를 눌러요.</span></li>
+        <li><span><span class="pill">다른 브라우저로 열기</span>를 선택해요. (iPhone은 Safari, 안드로이드는 Chrome)</span></li>
+        <li><span>열린 화면에서 다시 <b>[추가하기]</b>를 눌러요.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. 알림 -->
+  <section id="push">
+    <div class="sec-head"><span class="sec-n">3</span><h2>새 뉴스 알림 켜기</h2></div>
+    <p class="lead">모니터링이 발행되면 휴대폰에 알림이 와요. 알림을 누르면 해당 계열사 화면이 바로 열립니다.</p>
+
+    <div class="notif" aria-label="알림 예시">
+      <img src="assets/icon-192.png" alt="">
+      <div><small>뉴스모니터링 · 지금</small><b>[12/2(수)] 상상인 뉴스모니터링</b><p>오늘의 주요 기사 15건이 발행되었습니다. 샘플 헤드라인 기사 제목이 여기에 보여요</p></div>
+    </div>
+    <p style="text-align:center;font-size:.78rem;color:var(--muted);margin-bottom:16px">↑ 알림 예시 (가상 샘플)</p>
+
+    <div class="card">
+      <ol class="steps">
+        <li><span><b>iPhone은 먼저</b> 홈 화면에 추가한 뒤, <b>홈 화면의 아이콘으로 앱을 열어주세요.</b> (iPhone은 홈 화면 앱에서만 알림이 가능해요)</span></li>
+        <li><span>화면 위쪽의 <span class="pill">🔔 종 아이콘</span>(또는 상단 배너의 <span class="pill">켜기</span>)을 눌러요.</span></li>
+        <li><span>받고 싶은 <b>계열사의 스위치</b>를 켜요. 여러 곳도 선택할 수 있어요.</span></li>
+        <li><span>"알림을 보내도 될까요?" 창이 뜨면 <span class="pill">허용</span>을 눌러요. 바로 확인 알림이 도착하면 성공!</span></li>
+      </ol>
+      <div style="margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:4px 14px;background:var(--card-2)">
+        <div class="sw-demo"><div>우리 계열사 <span style="display:block">발행되면 바로 알려드려요</span></div><i class="swi on"></i></div>
+        <div class="sw-demo"><div>다른 계열사 <span style="display:block">받고 싶지 않으면 꺼 두세요</span></div><i class="swi"></i></div>
+      </div>
+      <p style="text-align:center;font-size:.78rem;color:var(--muted);margin-top:6px">알림 설정 화면 예시 (가상 샘플)</p>
+    </div>
+
+    <div class="warn">📌 iPhone은 <b>iOS 16.4 이상</b>이어야 하고, 카카오톡 안에서 연 화면에서는 켤 수 없어요.</div>
+    <h3>알림 끄는 방법</h3>
+    <div class="card"><p style="font-size:.93rem">🔔 종 아이콘을 눌러 계열사 스위치를 <b>끄면</b> 그 계열사 알림이 멈춰요. 모두 끄고 싶다면 스위치를 전부 끄세요. 언제든 다시 켤 수 있어요.</p></div>
+  </section>
+
+  <!-- 4. 화면 보는 법 -->
+  <section id="screen">
+    <div class="sec-head"><span class="sec-n">4</span><h2>화면 보는 법</h2></div>
+    <p class="lead">번호 순서대로 보시면 어디에 무엇이 있는지 한눈에 알 수 있어요.</p>
+
+    <div class="mock-wrap">
+      <div class="phone">
+        <div class="ph-head"><span class="dot" style="left:58%;top:50%;transform:translate(-50%,-50%)">2</span>
+          <div class="ph-brand"><img src="assets/symbol.png" alt=""><div>상상인그룹<small>DAILY NEWS</small></div></div>
+          <div class="ph-ic">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>
+            <span class="bellw"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+            <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+          </div>
+        </div>
+        <div class="ph-ban"><span class="dot" style="left:-4px;top:-4px">3</span><span style="font-size:1rem">📲</span><div><b>홈 화면에 추가하면<em>1/2 단계</em></b>앱처럼 바로 열 수 있어요</div><u>추가하기</u></div>
+        <div class="ph-tabs"><span class="dot" style="right:6px;top:4px">1</span><span class="on">우리 계열사</span><span>계열사 B</span><span>계열사 C</span><span>계열사 D</span></div>
+        <div class="ph-body">
+          <div class="ph-hero"><span class="dot" style="right:-5px;top:-5px">4</span><small>DAILY NEWS MONITORING</small><h4>2026년 12월 2일 수요일</h4><div class="go">📅 지난 기사 보기</div>
+            <div class="ph-stat"><div class="t">전체<b>15</b></div><div>자사<b>6</b></div><div>경쟁사<b>5</b></div><div>업계<b>4</b></div></div></div>
+          <div class="ph-seg"><span class="dot" style="right:-5px;top:-8px">5</span><span class="on">전체 15</span><span>자사 6</span><span>경쟁사 5</span><span>업계 4</span></div>
+          <div class="ph-hl"><h5>★ 헤드라인 <small>오늘 가장 눈여겨볼 기사</small><span class="dot in">6</span></h5>
+            <div class="hl"><i>1</i>샘플: 가장 중요한 기사 제목이 이렇게 보여요</div>
+            <div class="hl"><i>2</i>샘플: 두 번째로 눈여겨볼 기사 제목</div></div>
+          <div class="ph-sec"><h5>자사 <small>자사 직접 보도</small></h5>
+            <div class="ph-card"><div class="m"><span class="bd own">자사</span><span>샘플일보</span></div><h6>샘플: 우리 회사를 다룬 기사 제목이 여기에 표시돼요</h6><p>기사의 앞부분 요약이 두 줄 정도 보여요. 누르면 원문으로 이동해요.</p><span class="more">같은 이슈 2건 더보기 ▾</span><span class="dot in">7</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.78rem;color:var(--muted);margin-top:10px">화면 예시 (가상 샘플)</p>
+
+    <div class="legend">
+      <div><b class="n">1</b><span><b>계열사 탭</b> — 메일 링크로 열면 내 계열사가 먼저 선택돼 있어요. 탭을 눌러 다른 계열사 기사도 볼 수 있어요.</span></div>
+      <div><b class="n">2</b><span><b>상단 아이콘</b> — 🔍 기사 검색, 🔖 북마크 모아보기, 🔔 새 뉴스 알림(꺼져 있으면 빨간 점), ⋯ 더보기(글자 크기·다크 모드 등)</span></div>
+      <div><b class="n">3</b><span><b>안내 배너</b> — 홈 화면 추가 → 알림 켜기 순서로 안내해요. 끝나면 자동으로 사라지고, ✕로 닫으면 7일 동안 숨겨져요.</span></div>
+      <div><b class="n">4</b><span><b>오늘의 요약</b> — 발행 날짜와 건수를 보여줘요. <b>지난 기사 보기</b>로 날짜를 골라 이전 기사도 확인해요.</span></div>
+      <div><b class="n">5</b><span><b>전체 · 자사 · 경쟁사 · 업계</b> — 눌러서 원하는 분류만 골라볼 수 있어요. <span class="bd own" style="font-size:.8em">자사</span> <span class="bd comp" style="font-size:.8em">경쟁사</span> <span class="bd ind" style="font-size:.8em">업계</span> 색으로도 구분돼요.</span></div>
+      <div><b class="n">6</b><span><b>★ 오늘의 헤드라인</b> — 담당자가 고른 핵심 기사 최대 3건이 맨 위에 모여 있어요. 바쁠 땐 여기만 보셔도 돼요.</span></div>
+      <div><b class="n">7</b><span><b>같은 이슈 N건 더보기</b> — 같은 사건을 다룬 비슷한 기사는 대표 1건만 보이고, 나머지는 접혀 있어요. 눌러서 펼치세요.</span></div>
+    </div>
+    <div class="note">아직 발행 전이면 <b>"아직 발행 전입니다"</b> 안내와 함께 가장 최근 발행된 기사가 보여요. 발행되면 알림으로 알려드려요.</div>
+  </section>
+
+  <!-- 5. 편의 기능 -->
+  <section id="tips">
+    <div class="sec-head"><span class="sec-n">5</span><h2>알아두면 편한 기능</h2></div>
+    <p class="lead">작은 기능이지만 쓰다 보면 손에 익어요.</p>
+    <div class="feat">
+      <div class="f"><div class="ic">📅</div><b>지난 기사 보기</b><p>달력에서 날짜를 고르거나 ‹ › 버튼으로 이전·다음 발행일로 이동해요.</p></div>
+      <div class="f"><div class="ic">🔍</div><b>기사 검색</b><p>위쪽 🔍를 눌러 키워드로 기사를 찾아요.</p></div>
+      <div class="f"><div class="ic">🔖</div><b>북마크</b><p>기사 카드의 북마크를 누르면 저장돼요. 위쪽 🔖에서 모아볼 수 있어요.</p></div>
+      <div class="f"><div class="ic">📤</div><b>공유 · 텍스트 복사</b><p>기사 카드의 <b>공유</b>로 기사를 보내거나, ⋯ 더보기에서 <b>오늘 모니터링 텍스트로 복사</b>해 메신저에 붙여넣어요.</p></div>
+      <div class="f"><div class="ic">🔠</div><b>글자 크기</b><p>⋯ 더보기에서 작게 · 보통 · 크게 · 최대 중에 고를 수 있어요.</p></div>
+      <div class="f"><div class="ic">🌙</div><b>다크 모드</b><p>⋯ 더보기의 <b>화면 모드</b>에서 자동 · 라이트 · 다크를 선택해요.</p></div>
+      <div class="f"><div class="ic">🔗</div><b>기사 링크 방식</b><p>기사를 언론사 <b>원문</b>으로 열지, <b>네이버 뉴스</b>로 열지 정할 수 있어요.</p></div>
+      <div class="f"><div class="ic">📈</div><b>기사량 추이 · 이슈</b><p>⋯ 더보기에서 최근 기사량 변화와 이슈를 한눈에 볼 수 있어요.</p></div>
+    </div>
+    <div class="note">⋯ 더보기의 <b>"시작 가이드"</b>에서는 홈 화면 추가와 알림 설정을 체크리스트로 다시 확인할 수 있어요.</div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq">
+    <div class="sec-head"><span class="sec-n">6</span><h2>자주 묻는 질문</h2></div>
+    <p class="lead">막히는 부분이 있다면 먼저 확인해 보세요.</p>
+
+    <details><summary>알림이 오지 않아요</summary><div class="a">아래 순서로 확인해 보세요.<ul>
+      <li><b>iPhone</b>이라면 Safari가 아니라 <b>홈 화면의 아이콘</b>으로 연 앱에서 켰는지 확인해요.</li>
+      <li>위쪽 🔔을 눌러 <b>내 계열사 스위치가 켜져 있는지</b> 확인해요.</li>
+      <li>휴대폰 설정에서 이 사이트(앱)의 <b>알림이 허용</b>으로 되어 있는지 확인해요.</li>
+      <li>저전력 모드나 방해금지 모드에서는 알림이 늦게 보일 수 있어요.</li>
+      <li>카카오톡 안에서 연 화면이라면 <b>기본 브라우저</b>로 다시 열어 켜주세요.</li></ul></div></details>
+
+    <details><summary>"알림이 차단되어 있어요"라고 나와요</summary><div class="a">이전에 알림 허용 창에서 <b>허용 안 함</b>을 누르신 경우예요. 휴대폰(또는 브라우저) 설정에서 이 사이트의 알림을 <b>허용</b>으로 바꾼 뒤 다시 열어 켜주세요.</div></details>
+
+    <details><summary>홈 화면에 추가 버튼이 보이지 않아요</summary><div class="a">카카오톡 같은 앱 안의 브라우저에서는 추가할 수 없어요. 기본 브라우저(iPhone은 Safari, 안드로이드는 Chrome)로 열어 주세요. 이미 홈 화면에 추가했다면 안내 배너는 보이지 않아요.</div></details>
+
+    <details><summary>오늘 기사가 아직 안 보여요</summary><div class="a">모니터링은 담당자가 정리해서 <b>발행</b>해야 화면에 나와요. 발행 전에는 "아직 발행 전입니다" 안내와 함께 가장 최근 발행분이 보여요. 알림을 켜두면 발행되는 즉시 알려드려요.</div></details>
+
+    <details><summary>다른 계열사 기사도 볼 수 있나요?</summary><div class="a">네. 화면 위쪽의 계열사 탭을 눌러 다른 계열사의 기사도 볼 수 있어요. 홈 화면에 추가한 아이콘은 추가할 때 보고 있던 계열사로 열려요.</div></details>
+
+    <details><summary>별도 앱을 설치해야 하나요? 개인정보는 괜찮나요?</summary><div class="a">앱 스토어에서 설치하는 앱이 아니에요. 웹페이지를 홈 화면 바로가기로 만들어 두는 것이라 용량도 거의 없어요. 로그인이나 개인정보 입력이 필요 없어요.</div></details>
+
+    <details><summary>읽은 기사 표시를 지우고 싶어요</summary><div class="a">⋯ 더보기 ▸ 설정에서 <b>읽음 표시 초기화</b>를 눌러요.</div></details>
+
+    <details><summary>기사 제보나 문의는 어떻게 하나요?</summary><div class="a">모니터링 화면의 <b>⋯ 더보기 ▸ 기사 제보 · 문의</b>를 누르면 담당자에게 보내는 메일 작성 화면이 열려요. 보고 있던 계열사 정보가 함께 들어가요. 제보하실 기사가 있으면 링크를 같이 붙여 주세요.</div></details>
+  </section>
+
+</main>
+
+<footer>
+  <b>상상인그룹 PR팀</b> · 데일리 뉴스모니터링 사용 가이드<br>
+  이 가이드의 화면은 이해를 돕기 위한 <b>가상 샘플</b>이며, 실제 기사와 다를 수 있어요.<br>
+  <a href="https://taegik.github.io/pr_daily_news_monitoring/" target="_blank" rel="noopener"><b>뉴스모니터링 열어보기 →</b></a>
+</footer>
+
+<button class="totop" id="totop" aria-label="맨 위로">↑</button>
+
+<script>
+(function(){
+  /* 기기 탭: 접속 기기에 맞게 기본 선택 */
+  var ua = navigator.userAgent || '';
+  var def = /iphone|ipad|ipod/i.test(ua) ? 'ios' : (/android/i.test(ua) ? 'and' : (/Mobi/i.test(ua) ? 'ios' : 'pc'));
+  var tabs = document.getElementById('devTabs');
+  function pick(d){
+    tabs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.d === d ? 'true' : 'false'); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.hidden = p.dataset.p !== d; });
+  }
+  tabs.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) pick(b.dataset.d); });
+  pick(def);
+
+  /* 목차: 현재 위치 표시 */
+  var links = [].slice.call(document.querySelectorAll('#toc a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 120, cur = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
+    if (cur >= 0) { var a = links[cur], box = a.parentNode; var l = a.offsetLeft - box.clientWidth / 2 + a.clientWidth / 2; box.scrollTo({ left: l, behavior: 'smooth' }); }
+    document.getElementById('totop').classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  document.getElementById('totop').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+</body>
+</html>
