@@ -45,7 +45,19 @@ button{font:inherit;cursor:pointer;color:inherit}
 .toc a.on{background:var(--brand-50);color:var(--brand-800)}
 
 /* 히어로 */
-.hero{margin:18px 0 0;border-radius:24px;padding:28px 22px 24px;color:#fff;background:linear-gradient(150deg,#1F2835 0%,#1D3A44 100%);position:relative;overflow:hidden}
+.gocard{margin:14px 0 0;border-radius:24px;padding:20px 18px 18px;background:var(--brand-50);border:2px solid var(--brand);box-shadow:0 6px 22px rgba(0,187,178,.18)}
+.gocard .gk{display:flex;align-items:center;gap:7px;font-size:.74rem;font-weight:800;letter-spacing:.06em;color:var(--brand-800)}
+.gocard .gk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.gocard .gbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;min-height:68px;padding:14px 20px;border-radius:18px;background:var(--brand);color:#04302D;font-weight:800;font-size:1.28rem;line-height:1.25;letter-spacing:-.01em;box-shadow:0 4px 0 var(--brand-600);-webkit-tap-highlight-color:transparent}
+.gocard .gbtn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--brand-600)}
+.gocard .gbtn span{font-size:1.5rem;line-height:1}
+.gocard .gsub{margin:12px 2px 0;font-size:.95rem;line-height:1.55;color:var(--ink-2);font-weight:600}
+.gsteps{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.gsteps a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--brand-100);color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.4}
+.gsteps b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand-700);color:#fff;font-size:.8rem;display:grid;place-items:center}
+.gsteps em{margin-left:auto;font-style:normal;color:var(--brand-700);font-size:.78rem;font-weight:800;white-space:nowrap}
+.gocard .gnote{margin:12px 2px 0;padding:10px 12px;border-radius:12px;background:var(--card);border:1px dashed var(--brand-100);font-size:.84rem;line-height:1.55;color:var(--ink-2)}
+.hero{margin:14px 0 0;border-radius:24px;padding:28px 22px 24px;color:#fff;background:linear-gradient(150deg,#1F2835 0%,#1D3A44 100%);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-40px;bottom:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(31,211,201,.35),rgba(31,211,201,0) 70%)}
 .kicker{font-size:.7rem;font-weight:800;letter-spacing:.14em;color:#1FD3C9;display:flex;align-items:center;gap:7px}
 .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:#1FD3C9}
@@ -193,11 +205,24 @@ footer b{color:var(--ink-2)}
 
 <main class="wrap" id="top">
 
+  <!-- 맨 위 큰 바로가기: 문자에는 이 가이드 링크만 보내므로 첫 화면에서 바로 뉴스모니터링으로 갈 수 있게 -->
+  <section class="gocard" aria-label="뉴스모니터링 바로가기">
+    <div class="gk">여기를 누르면 뉴스모니터링으로 이동해요</div>
+    <a class="gbtn" href="https://taegik.github.io/pr_daily_news_monitoring/" target="_blank" rel="noopener">📰 뉴스모니터링 바로가기<span>▸</span></a>
+    <p class="gsub">상상인그룹 계열사 소식을 매일 아침 한 곳에서 확인하는 페이지예요.</p>
+    <ol class="gsteps">
+      <li><a href="#start"><b>1</b>위 버튼으로 뉴스모니터링 열기<em>보기 ▸</em></a></li>
+      <li><a href="#a2hs"><b>2</b>홈 화면에 추가해 앱처럼 쓰기<em>방법 ▸</em></a></li>
+      <li><a href="#push"><b>3</b>알림을 켜서 새 뉴스 바로 받기<em>방법 ▸</em></a></li>
+    </ol>
+    <div class="gnote">📌 이 서비스는 <b>2027년 4월 통합앱</b>에 합쳐질 예정이에요. 그때까지는 지금 주소로 이용해 주세요.</div>
+  </section>
+
   <div class="hero">
     <div class="kicker">WINNING RULES × DAILY NEWS</div>
     <h1>뉴스는 읽고 끝나지 않고,<br>일하는 방식으로 이어집니다</h1>
     <p>상상인그룹 데일리 뉴스모니터링 사용 가이드입니다. 매일 아침 메일 링크 하나로, 계열사와 관계없이 모두 같은 방법으로 쓰실 수 있어요.</p>
-    <a class="cta" href="https://taegik.github.io/pr_daily_news_monitoring/" target="_blank" rel="noopener">뉴스모니터링 열어보기 →</a><span class="time">⏱ 읽는 데 2분</span>
+    <span class="time" style="margin-left:0">⏱ 읽는 데 2분</span>
   </div>
 
   <!-- Winning Rules 연결 -->
