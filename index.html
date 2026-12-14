@@ -56,6 +56,21 @@ button{font:inherit;cursor:pointer;color:inherit}
 .gsteps a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--brand-100);color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.4}
 .gsteps b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand-700);color:#fff;font-size:.8rem;display:grid;place-items:center}
 .gsteps em{margin-left:auto;font-style:normal;color:var(--brand-700);font-size:.78rem;font-weight:800;white-space:nowrap}
+.upcard{margin:14px 0 0;border-radius:20px;padding:16px 16px 14px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px rgba(31,40,53,.06)}
+.upcard .uk{display:flex;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.06em;color:var(--brand-800)}
+.upcard .uk b{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--brand);color:#04302D;font-size:.68rem;letter-spacing:.04em}
+.upcard .uk time{margin-left:auto;font-size:.78rem;font-weight:700;letter-spacing:0;color:var(--muted)}
+.upcard h3{margin:8px 0 4px;font-size:1.12rem;line-height:1.35;letter-spacing:-.02em}
+.upcard .us{margin:0;font-size:.92rem;line-height:1.55;color:var(--ink-2);font-weight:600}
+.upcard ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.upcard li{position:relative;padding-left:18px;font-size:.9rem;line-height:1.5;color:var(--ink-2)}
+.upcard li::before{content:"✔";position:absolute;left:0;top:0;color:var(--brand-800);font-weight:800;font-size:.8rem}
+.upcard .uhow{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--brand-50);color:var(--brand-800);font-size:.86rem;line-height:1.5}
+.upcard .uacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.upcard .uacts a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;font-weight:800;font-size:.9rem}
+.upcard .ubtn{background:var(--brand);color:#04302D}
+.upcard .umore{background:var(--brand-50);color:var(--brand-800)}
+.upcard .uhint{margin:8px 2px 0;font-size:.78rem;color:var(--muted);line-height:1.5}
 .gocard .gnote{margin:12px 2px 0;padding:10px 12px;border-radius:12px;background:var(--card);border:1px dashed var(--brand-100);font-size:.84rem;line-height:1.55;color:var(--ink-2)}
 .hero{margin:14px 0 0;border-radius:24px;padding:28px 22px 24px;color:#fff;background:linear-gradient(150deg,#1F2835 0%,#1D3A44 100%);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-40px;bottom:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(31,211,201,.35),rgba(31,211,201,0) 70%)}
@@ -216,6 +231,24 @@ footer b{color:var(--ink-2)}
       <li><a href="#push"><b>3</b>알림을 켜서 새 뉴스 바로 받기<em>방법 ▸</em></a></li>
     </ol>
     <div class="gnote">📌 이 서비스는 <b>2027년 4월 통합앱</b>에 합쳐질 예정이에요. 그때까지는 지금 주소로 이용해 주세요.</div>
+  </section>
+
+  <!-- 업데이트 소식: 새 기능이 생기면 이 카드의 내용을 최신 것으로 바꾸고(날짜·제목·핵심), 화면 설명(#screen)·FAQ도 함께 고칩니다 -->
+  <section class="upcard" id="update" aria-label="업데이트 소식">
+    <div class="uk"><b>🆕 NEW</b>업데이트 소식<time datetime="2026-12-15">2026.12.15</time></div>
+    <h3>🔥 AI 핫픽 탭이 생겼어요</h3>
+    <p class="us">우리 계열사 뉴스와는 별개로, 요즘 화제가 되는 소식을 가볍게 모아 보는 새 탭이에요.</p>
+    <ul>
+      <li><b>계열사 탭 맨 끝</b>에 새로 생겼어요.</li>
+      <li><b>연예·IT·AI·스포츠·화제·생활재테크</b> 소식을 분야별로 골라볼 수 있어요.</li>
+      <li>PR팀이 확인해서 <b>하루 한 번</b> 새 소식으로 바꿔요.</li>
+    </ul>
+    <div class="uhow">💡 <b>사용법</b> · 뉴스모니터링 위쪽 계열사 탭을 오른쪽 끝까지 넘겨 <b>🔥 AI 핫픽</b>을 누르고, 보고 싶은 <b>분야 칩</b>을 눌러 보세요.</div>
+    <div class="uacts">
+      <a class="ubtn" href="https://taegik.github.io/pr_daily_news_monitoring/?corp=hot" target="_blank" rel="noopener">🔥 AI 핫픽 바로 열기 ▸</a>
+      <a class="umore" href="#screen">자세히 보기 ▸</a>
+    </div>
+    <p class="uhint">※ 새 소식은 PR팀이 발행한 뒤부터 보여요. 발행 전에는 비어 있을 수 있어요.</p>
   </section>
 
   <div class="hero">
